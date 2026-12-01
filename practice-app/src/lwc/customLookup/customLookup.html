@@ -1,0 +1,17 @@
+<template>
+    <lightning-input
+        type="search"
+        label={label}
+        value={searchTerm}
+        onchange={handleSearch}
+    ></lightning-input>
+    <template lwc:if={hasResults}>
+        <ul class="slds-listbox slds-listbox_vertical">
+            <template for:each={results} for:item="r">
+                <li key={r.id} data-id={r.id} onclick={handleSelect} class="slds-listbox__item">
+                    {r.name}
+                </li>
+            </template>
+        </ul>
+    </template>
+</template>

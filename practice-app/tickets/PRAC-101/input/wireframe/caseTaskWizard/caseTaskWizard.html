@@ -1,0 +1,47 @@
+<!-- WIREFRAME ONLY: static mock from the designer. Not wired to data. -->
+<template>
+    <lightning-card title="Log Work">
+        <div class="slds-p-around_medium">
+            <lightning-progress-indicator current-step={currentStep} type="path">
+                <lightning-progress-step label="Finish Task" value="1"></lightning-progress-step>
+                <lightning-progress-step label="What's Next" value="2"></lightning-progress-step>
+                <lightning-progress-step label="Assign" value="3"></lightning-progress-step>
+            </lightning-progress-indicator>
+
+            <!-- STEP 1: Finish Task -->
+            <template lwc:if={isStep1}>
+                <lightning-combobox label="Task you're finishing" options={openTaskOptions}></lightning-combobox>
+                <lightning-textarea label="Outcome"></lightning-textarea>
+            </template>
+
+            <!-- STEP 2: What's Next -->
+            <template lwc:if={isStep2}>
+                <lightning-input type="checkbox" label="Create a follow-up task"></lightning-input>
+                <lightning-combobox label="Follow-up task type" options={taskTypeOptions}></lightning-combobox>
+                <lightning-input type="checkbox" label="Move case to next stage"></lightning-input>
+                <p class="slds-text-color_weak">Current stage: Review → next: Decision</p>
+            </template>
+
+            <!-- STEP 3: Assign -->
+            <template lwc:if={isStep3}>
+                <lightning-radio-group label="Assign to" options={assignToOptions} value="person"></lightning-radio-group>
+                <!-- designer's own lookup mock -->
+                <div class="wf-lookup">
+                    <lightning-input type="search" label="Search people or queues"></lightning-input>
+                    <ul class="wf-lookup-results">
+                        <li>Jordan Rivera</li>
+                        <li>Intake Team (queue)</li>
+                    </ul>
+                </div>
+                <lightning-input type="date" label="Due date"></lightning-input>
+                <lightning-input type="checkbox" label="Urgent"></lightning-input>
+                <lightning-input label="Priority reason"></lightning-input>
+            </template>
+        </div>
+
+        <div slot="footer">
+            <lightning-button label="Back" onclick={back}></lightning-button>
+            <lightning-button variant="brand" label={nextLabel} onclick={next} class="slds-m-left_x-small"></lightning-button>
+        </div>
+    </lightning-card>
+</template>

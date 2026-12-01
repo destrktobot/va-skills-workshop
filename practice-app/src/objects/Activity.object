@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Custom fields on Task are defined on the Activity object in metadata. -->
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fields>
+        <fullName>Task_Type__c</fullName>
+        <label>Task Type</label>
+        <required>false</required>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Gather Documents</fullName><default>false</default><label>Gather Documents</label></value>
+                <value><fullName>Contact Requester</fullName><default>false</default><label>Contact Requester</label></value>
+                <value><fullName>Review Evidence</fullName><default>false</default><label>Review Evidence</label></value>
+                <value><fullName>Make Decision</fullName><default>false</default><label>Make Decision</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Outcome__c</fullName>
+        <label>Outcome</label>
+        <length>255</length>
+        <required>false</required>
+        <type>Text</type>
+    </fields>
+</CustomObject>

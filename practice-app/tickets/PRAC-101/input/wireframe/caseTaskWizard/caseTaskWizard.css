@@ -1,0 +1,9 @@
+/* WIREFRAME ONLY */
+.wf-lookup-results {
+    border: 1px solid #c9c9c9;
+    border-radius: 0.25rem;
+    margin-top: 0.25rem;
+}
+.wf-lookup-results li {
+    padding: 0.5rem;
+}
